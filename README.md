@@ -50,7 +50,21 @@ pnpm install
    ```
 
 2. PostgreSQLにデータベースを作成する
+```
+& "C:\Program Files\PostgreSQL\17\bin\createdb.exe" -h localhost -p 5432 -U postgres learnmanager
+```
+
 3. `.env.example` をコピーして `.env` を作成し、DB接続情報と `LOG_DIR`(ログの出力先)を設定する
+
+4. 以下のコマンドをPowerShellで実行し、DBとの接続を確認する
+```
+uv run python -c "from sqlalchemy import create_engine, text; from app.config import Config; print(create_engine(Config.SQLALCHEMY_DATABASE_URI).connect().execute(text('select current_database(), current_user')).one())"
+```
+
+**期待結果**
+```
+('learnmanager', 'postgres')
+```
 
 ## 起動方法
 
