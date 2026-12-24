@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "フロントエンド",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm dev --port 5173 --strictPort --open",
+      "cwd": "${workspaceFolder}/frontend"
+    },
+    {
+      "name": "バックエンド",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "flask",
+      "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}/backend",
+      "args": [
+        "--app",
+        "app",
+        "run",
+        "--port",
+        "3000",
+        "--debug",
+        "--no-debugger",
+        "--no-reload"
+      ],
+      "envFile": "${workspaceFolder}/backend/.env",
+      "console": "integratedTerminal",
+      "jinja": true,
+      "serverReadyAction": {
+        "pattern": "Running on http://127\\.0\\.0\\.1:3000",
+        "uriFormat": "http://127.0.0.1:3000/openapi/swagger",
+        "action": "openExternally"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "フロント + バックエンド",
+      "configurations": ["バックエンド", "フロントエンド"],
+      "stopAll": true
+    }
+  ]
+}
